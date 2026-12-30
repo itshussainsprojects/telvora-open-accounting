@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "telvora-open-accounting"
+version = "0.1.0"
+description = "Local-first invoice and payment reconciliation with configurable VAT arithmetic checks"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+telvora-reconcile = "telvora_accounting.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["telvora_accounting*"]
