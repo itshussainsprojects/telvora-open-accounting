@@ -1,0 +1,7 @@
+party,invoice_id,currency,net,vat_rate,vat,gross
+Example Retail,INV-001,AED,1000,5,50,1050
+Example Retail,INV-002,AED,200,5,10,210
+Example Wholesale,INV-003,AED,100,5,4,104
+Example Wholesale,INV-004,AED,100,0,0,100
+Demo Services,INV-005,AED,300,5,15,315
+Demo Services,INV-005,AED,300,5,15,315
