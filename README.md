@@ -4,7 +4,7 @@ A local-first, dependency-free Python toolkit for small businesses to reconcile 
 
 ## Browser workspace (v0.2.0)
 
-Open the [web workspace](https://techh23.github.io/telvora-open-accounting/) when GitHub Pages is enabled, or serve the files locally with Python:
+Open the [live web workspace](https://techh23.github.io/telvora-open-accounting/), or serve the files locally with Python:
 
 ```bash
 python -m http.server 8000 --bind 127.0.0.1 --directory docs
@@ -57,6 +57,10 @@ The VAT rate is explicit, as a percentage (e.g. 5 means 5%, 0 means 0%). Arithme
 - **summary.json** — reconciliation and exception counts, not a financial statement.
 
 The original input files are not modified. No data is uploaded or sent to a server. Treat output files as confidential if you use real records.
+
+## Learn and contribute
+
+New to coding? Follow the [beginner learning path](LEARN.md) using small fictional accounting examples. Developers and accounting users can find scoped tasks and share feedback in [GitHub Issues](https://github.com/techh23/telvora-open-accounting/issues). No real financial records should be submitted.
 
 ## Tests
 
