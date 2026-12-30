@@ -2,7 +2,26 @@
 
 A local-first, dependency-free Python toolkit for small businesses to reconcile invoice balances and review VAT arithmetic. It generates review reports instead of silently changing accounting records.
 
-## Quick start
+## Browser workspace (v0.2.0)
+
+Open the [web workspace](https://techh23.github.io/telvora-open-accounting/) when GitHub Pages is enabled, or serve the files locally with Python:
+
+```bash
+python -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
+
+Then open http://127.0.0.1:8000 in a modern browser. Select **Load sample data** to see fictional records. Nothing is uploaded; calculation, imports, and exports happen in your browser. Clearing the session or refreshing the page discards imported data.
+
+- Import UTF-8 CSV or XLSX values from the first worksheet (up to 16 MB and 20,000 data rows per file). Convert formulas to values first; no macros, encrypted files or old XLS formats.
+- Download input templates and reconcile exact party, invoice reference and currency.
+- For multiple invoices paid by one transfer, give each payment row the same payment_id and a distinct, nonempty allocation_id. Use one ledger per session.
+- Optional normalized bank CSV/XLSX: payment_id, party, currency, amount. Positive amounts only. Bank matching compares total allocated amounts against a unique bank reference, party and currency; it does not ingest arbitrary bank statement formats.
+- Filter invoice balances, exceptions and bank records by currency, status and search term. Export the visible filters as CSV.
+- Browser and CLI are separate implementations; the Python CLI retains its original CSV-only behavior and does not support bank imports or allocation_id.
+
+No account, network API or tracking is required. Review arithmetic and matching exceptions before relying on any results.
+
+## Python CLI quick start
 
 Requires Python 3.10+. No account, API key or network connection is needed to run from source.
 
@@ -19,7 +38,7 @@ python -m pip install .
 telvora-reconcile --invoices examples/invoices.csv --payments examples/payments.csv --out demo-output-2
 ```
 
-## Input format
+## CLI input format
 
 UTF-8 CSV with a header. Amounts are nonnegative decimal numbers with up to two decimal places; don't include symbols or thousands separators. Use separate files for receivables and payables. The toolkit assumes one ledger and one unique invoice per party, invoice reference and currency.
 
@@ -43,10 +62,11 @@ The original input files are not modified. No data is uploaded or sent to a serv
 
 ```bash
 python -m unittest discover -s tests -v
+node --test tests/web/engine.test.mjs
 ```
 
 ## Limitations and roadmap
 
-This is an early version, not a complete accounting system. Credit notes, negative payments, multi-currency conversion, bank statement imports, multi-invoice allocation, multiple ledger entities and fuzzy matching are not supported. A CLI is the only interface at present. Potential future improvements: explicit allocation mapping, a browser-based local interface, configurable currencies/rounding, and anonymized real-world test fixtures. Contributions and bug reports are welcome.
+This is an early version, not a complete accounting system. Credit notes, negative payments, multi-currency conversion, arbitrary bank statement formats, multiple ledger entities and fuzzy matching are not supported. The web workspace adds explicit allocation and bank reference comparison; it does not automatically assign unknown transactions or post to ledgers. Potential future improvements: flexible column mapping, a manual allocation review editor, configurable currency rounding, and anonymized real-world test fixtures. Contributions and bug reports are welcome.
 
-See CONTRIBUTING.md, SECURITY.md and LICENSE. No adoption or usage metrics are claimed for this initial release.
+See CONTRIBUTING.md, SECURITY.md and LICENSE. No adoption or usage metrics are claimed.
