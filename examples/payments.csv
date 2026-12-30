@@ -1,0 +1,7 @@
+payment_id,party,invoice_id,currency,amount
+PAY-001,Example Retail,INV-001,AED,500
+PAY-002,Example Retail,INV-001,AED,550
+PAY-003,Example Retail,INV-002,AED,100
+PAY-004,Example Wholesale,INV-004,AED,110
+PAY-005,Example Wholesale,UNKNOWN,AED,20
+PAY-006,Demo Services,INV-005,AED,315
