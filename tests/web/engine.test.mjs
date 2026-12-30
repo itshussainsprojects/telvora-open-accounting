@@ -19,3 +19,23 @@ test('missing bank record flagged',()=>assert.equal(reconcile([inv()],[pay()],[]
 test('VAT rounding exact and mismatch',()=>{const r=reconcile([inv({net:'0.10',vat:'0.01',gross:'0.11'})],[]);assert.equal(r.findings.length,0);assert.equal(reconcile([inv({vat:'4'})],[]).findings[0].code,'VAT_MISMATCH')});
 test('negative balance and totals',()=>{const r=reconcile([inv()],[pay({amount:'110'})]);assert.equal(totals(r.invoices,'AED').balance,'-5.00')});
 test('CSV injection mitigated',()=>assert.match(csv([{party:'=1+2'}],['party']),/"'=1\+2"/));
+
+test('import accepts reordered, normalized invoice headers',()=>{
+  const rows=rowsFromMatrix(parseCSV(' GROSS , VAT , invoice_id , CURRENCY , NET , vat_rate , PARTY\r\n105,5,I1,AED,100,5,Demo'), 'invoices');
+  assert.deepEqual(rows,[inv()]);
+});
+test('duplicate normalized column names rejected',()=>{
+  assert.throws(()=>rowsFromMatrix([['party',' PARTY ','invoice_id','currency','net','vat_rate','vat','gross']], 'invoices'),/Duplicate column names/);
+});
+test('unexpected data beyond header rejected',()=>{
+  assert.throws(()=>rowsFromMatrix([['payment_id','party','invoice_id','currency','amount'],['P1','Demo','I1','AED','105','extra']], 'payments'),/Unexpected extra column/);
+});
+test('imported CSV records reconcile with split allocations',()=>{
+  const invoices=rowsFromMatrix(parseCSV('party,invoice_id,currency,net,vat_rate,vat,gross\nDemo,I1,AED,100,5,5,105\nDemo,I2,AED,50,5,2.50,52.50'), 'invoices');
+  const payments=rowsFromMatrix(parseCSV('payment_id,party,invoice_id,currency,amount,allocation_id\nP1,Demo,I1,AED,105,A1\nP1,Demo,I2,AED,52.50,A2'), 'payments');
+  const bankRows=rowsFromMatrix(parseCSV('payment_id,party,currency,amount\nP1,Demo,AED,157.50'), 'bank');
+  const result=reconcile(invoices,payments,bankRows);
+  assert.deepEqual(result.invoices.map(x=>x.status),['PAID','PAID']);
+  assert.equal(result.bank[0].status,'MATCHED');
+  assert.equal(result.findings.length,0);
+});
